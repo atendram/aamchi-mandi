@@ -1,0 +1,7 @@
+{
+  "name": "aamchi-mandi",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node server/index.js" }
+}

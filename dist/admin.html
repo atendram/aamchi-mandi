@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Operations · Aamchi Mandi</title>
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./admin.css">
+  <script type="module" src="./admin.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <aside class="sidebar" id="sidebar" hidden>
+    <a class="brand" href="./admin.html"><img src="./assets/aamchi-mandi-logo.png" alt=""><span>Aamchi Mandi<small>Operations</small></span></a>
+    <button type="button" class="secondary" id="menu-close">Close menu</button>
+    <nav id="navigation" aria-label="Operations sections"></nav>
+    <a class="store-link" href="./index.html">Open storefront ↗</a>
+  </aside>
+  <div class="app-shell">
+  <header id="topbar" hidden><div class="header-actions"><button type="button" id="menu-toggle" class="secondary" aria-controls="sidebar" aria-expanded="false">Menu</button><span id="breadcrumb">Operations</span></div><div class="header-actions"><span class="preview-label" id="preview-label" hidden>Design preview · Sample data</span><span id="identity"></span><button id="logout">Sign out</button></div></header>
+  <main>
+    <section id="sign-in">
+      <div class="sign-in-art"><img src="./assets/harvest-illustration.webp" alt=""><p>Aamchi Mandi</p><h1 id="auth-heading">Market operations</h1></div>
+      <form id="login">
+      <h2>Staff sign-in</h2>
+      <label>Email<input name="email" type="email" required autocomplete="username"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+      <label class="password-toggle"><input id="show-password" type="checkbox"> Show password</label>
+      <p id="login-status" class="form-status" role="alert"></p>
+      <button>Sign in</button>
+      <div class="auth-links"><a href="./admin.html?auth=help">Need help signing in?</a><a href="./admin.html?auth=register">Accept staff invitation</a><a href="./admin.html?preview=1">Open design preview</a></div>
+      </form>
+      <form id="registration" hidden>
+        <h2>Accept staff invitation</h2>
+        <p class="preview-label">Design preview · Sample data</p>
+        <p>Use the work email and invitation code provided by your administrator.</p>
+        <label>Full name<input name="name" autocomplete="name" required maxlength="80"></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label>Invitation code<input name="invite" autocomplete="off" required maxlength="120"></label>
+        <label>New password<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required aria-describedby="password-hint"></label>
+        <p id="password-hint" class="muted">Use at least 12 characters. Use sample details in this preview.</p>
+        <label>Confirm password<input name="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+        <label><input id="show-new-password" type="checkbox"> Show passwords</label>
+        <p id="registration-status" class="form-status" role="status"></p>
+        <button>Review account setup</button>
+        <a href="./admin.html">Back to staff sign-in</a>
+      </form>
+      <section id="auth-help" class="auth-help" hidden>
+        <h2>Sign-in help</h2>
+        <p>Use the email assigned by your store administrator. If you need a password reset or an account, contact your administrator.</p>
+        <a href="./admin.html">Back to staff sign-in</a>
+      </section>
+    </section>
+    <p id="feedback" role="status"></p>
+    <div id="workspace" tabindex="-1"></div>
+  </main>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Quick actions" hidden></nav>
+  <dialog id="task-dialog" aria-labelledby="task-title"><header><h2 id="task-title"></h2><button type="button" class="secondary" id="task-close">Close</button></header><div id="task-body"></div></dialog>
+</body>
+</html>

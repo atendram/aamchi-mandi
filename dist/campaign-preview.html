@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Festival preview · Aamchi Mandi</title>
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./campaign-preview.css">
+  <script src="./data.js" defer></script>
+  <script src="./campaign-preview.js" type="module"></script>
+</head>
+<body class="campaign-builder">
+  <header class="builder-header">
+    <a href="./index.html" aria-label="Aamchi Mandi storefront"><img src="./assets/aamchi-mandi-logo.png" width="100" height="58" alt="Aamchi Mandi"></a>
+    <a class="text-link" href="./index.html">View public storefront</a>
+  </header>
+  <main class="builder-layout">
+    <div class="builder-settings">
+      <h1>Festival campaign</h1>
+      <p>Edit your banner, offer and decorations. Drafts stay in this tab.</p>
+      <form id="campaign-form">
+        <label>Festival <select name="theme"></select></label>
+        <label id="custom-festival" hidden>Festival name <input name="festivalName" type="text" placeholder="e.g. Onam" autocomplete="off"><small>Uses the general floral decoration.</small></label>
+        <fieldset class="copy-editor" data-copy-editor="title">
+          <legend id="copy-title-label">Banner headline</legend>
+          <div class="copy-toolbar" role="group" aria-label="Banner headline formatting">
+            <button type="button" data-editor-command="bold" aria-label="Bold banner headline" aria-pressed="false"><strong>B</strong></button>
+            <button type="button" data-editor-command="italic" aria-label="Italic banner headline" aria-pressed="false"><em>I</em></button>
+            <select data-editor-font aria-label="Banner headline font"></select>
+            <select data-editor-color aria-label="Banner headline colour"></select>
+          </div>
+          <div class="copy-input" contenteditable="true" role="textbox" aria-labelledby="copy-title-label" aria-describedby="copy-title-limit" aria-required="true" spellcheck="true"></div>
+          <small id="copy-title-limit">Up to 60 characters</small>
+        </fieldset>
+        <fieldset class="copy-editor" data-copy-editor="description">
+          <legend id="copy-description-label">Banner description</legend>
+          <div class="copy-toolbar" role="group" aria-label="Banner description formatting">
+            <button type="button" data-editor-command="bold" aria-label="Bold banner description" aria-pressed="false"><strong>B</strong></button>
+            <button type="button" data-editor-command="italic" aria-label="Italic banner description" aria-pressed="false"><em>I</em></button>
+            <select data-editor-font aria-label="Banner description font"></select>
+            <select data-editor-color aria-label="Banner description colour"></select>
+          </div>
+          <div class="copy-input" contenteditable="true" role="textbox" aria-labelledby="copy-description-label" aria-describedby="copy-description-limit" aria-required="true" spellcheck="true"></div>
+          <small id="copy-description-limit">Up to 150 characters</small>
+        </fieldset>
+        <fieldset class="builder-banner-art">
+          <legend>Banner artwork</legend>
+          <label>Banner image <select name="image">
+            <option value="auto">Festival default</option>
+          </select></label>
+          <figure class="builder-image-preview"><img alt=""><figcaption></figcaption></figure>
+          <div id="custom-art" hidden>
+            <label>Upload banner image <input name="imageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <small>JPG, PNG or WebP, up to 8 MB. The preview optimises your image.</small>
+            <label>Image description <input name="imageAlt" maxlength="150" placeholder="Describe the artwork for screen readers"></label>
+          </div>
+        </fieldset>
+        <fieldset class="builder-decor">
+          <legend>Festive decorations</legend>
+          <label class="builder-check"><input name="bannerDecor" type="checkbox"> Full-width banner garland</label>
+          <label class="builder-check"><input name="rangoliDecor" type="checkbox"> Background rangoli</label>
+          <label>Inner-page accents <select name="pagesDecor">
+            <option value="sections">Page headings and footer</option>
+            <option value="footer">Footer only</option>
+            <option value="off">Off</option>
+          </select></label>
+          <label>Decoration motion <select name="motion">
+            <option value="hover">Slow rangoli rotation and hover accents</option>
+            <option value="sway">Slow sway and warm glow</option>
+            <option value="glow">Warm glow only</option>
+            <option value="static">Still decorations</option>
+          </select></label>
+        </fieldset>
+        <div class="builder-offer">
+        <label>Offer discount (%)
+          <input name="percent" type="number" min="0" max="90" step="1" required aria-describedby="discount-hint">
+        </label>
+        <small id="discount-hint">Use 0 for a themed banner without a price offer.</small>
+        <label>Apply offer to
+          <select name="scope">
+            <option value="all">All products</option>
+            <option value="selected">Selected products</option>
+          </select>
+        </label>
+        <fieldset id="campaign-products" hidden>
+          <legend>Choose qualifying products</legend>
+          <div></div>
+        </fieldset>
+        </div>
+        <button class="button primary" type="submit">Update preview</button>
+        <p id="builder-status" role="status"></p>
+      </form>
+    </div>
+    <section class="builder-preview" aria-label="Storefront preview">
+      <div class="builder-tools">
+        <label>Preview page
+          <select id="builder-page">
+            <option value="index">Home</option>
+            <option value="shop">Shop</option>
+            <option value="cart">Tokri</option>
+            <option value="account">My account</option>
+          </select>
+        </label>
+        <label>Screen
+          <select id="builder-width">
+            <option value="wide">Desktop</option>
+            <option value="phone">Mobile</option>
+          </select>
+        </label>
+      </div>
+      <iframe id="campaign-storefront" title="Festival storefront preview"></iframe>
+    </section>
+  </main>
+</body>
+</html>
